@@ -1,6 +1,6 @@
 // version 1.0
 // author Abc
-// useCase 3: Palindrome Check Using String Reverse
+// useCase 4: Character Array Based Palindrome Check
 
 import java.util.Scanner;
 
@@ -12,19 +12,30 @@ public class PalindromeCheckerApp {
 
         // Take input from user
         System.out.print("Enter a string: ");
-        String original = sc.nextLine();
+        String text = sc.nextLine();
 
-        // Reverse the string using loop
-        String reversed = "";
-        for (int i = original.length() - 1; i >= 0; i--) {
-            reversed = reversed + original.charAt(i);
+        // Convert string to character array
+        char[] characters = text.toCharArray();
+
+        // Two-pointer approach
+        int start = 0;
+        int end = characters.length - 1;
+        boolean isPalindrome = true;
+
+        while (start < end) {
+            if (characters[start] != characters[end]) {
+                isPalindrome = false;
+                break;
+            }
+            start++;
+            end--;
         }
 
-        // Compare original and reversed string
-        if (original.equals(reversed)) {
-            System.out.println("The string \"" + original + "\" is a Palindrome.");
+        // Display result
+        if (isPalindrome) {
+            System.out.println("The string \"" + text + "\" is a Palindrome.");
         } else {
-            System.out.println("The string \"" + original + "\" is NOT a Palindrome.");
+            System.out.println("The string \"" + text + "\" is NOT a Palindrome.");
         }
 
         sc.close();
